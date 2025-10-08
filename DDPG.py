@@ -3,6 +3,7 @@ import copy
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import time
 
 import numpy as np
 
@@ -157,6 +158,9 @@ class DDPG(object):
         Evaluate the agent for a given number of episodes.
         Returns mean and std of final episode rewards (NOT accumulated).
         """
+        # time
+        start_time = time.time()
+
         rewards = []
         for _ in range(episodes):
             state = env.reset()
@@ -184,5 +188,9 @@ class DDPG(object):
             # Store the final reward (which is the sum-rate)
             # The reward from the last step is what we care about
             rewards.append(reward)
+            # Print how long the entire evaluation took
+        print(f"Evaluation time for {episodes} episodes: {time.time() - start_time:.2f}s")
+            
         
         return np.mean(rewards), np.std(rewards)
+        

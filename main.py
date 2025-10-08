@@ -276,10 +276,13 @@ if __name__ == "__main__":
     FAST_EVAL = False  # Set to True for quick testing
 
     if FAST_EVAL:
+        start_time = time.time()
         print("⚡ Fast evaluation mode enabled: skipping slow baselines (AO, Manifold).")
         rand_mean, rand_std = random_baseline(env, num_samples=10)
         ao_mean, ao_std = (0, 0)
         manifold_rate = None
+        # Print how long the entire evaluation took
+        print(f"Total baseline evaluation time: {time.time() - start_time:.2f}s")
     else:
         # Random + ZF baseline
         start_time = time.time()
@@ -299,6 +302,9 @@ if __name__ == "__main__":
         except Exception as e:
             manifold_rate = None
             print(f"⚠️ Manifold baseline skipped ({e})")
+        
+        # Print how long the entire evaluation took
+        print(f"Total baseline evaluation time: {time.time() - start_time:.2f}s")
 
     # ===== Evaluate DDPG Policy =====
     def evaluate(agent, env, episodes=3):

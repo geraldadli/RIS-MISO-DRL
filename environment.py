@@ -231,7 +231,8 @@ class RIS_MISO(object):
             reward = 0.0
 
         # ONE-SHOT: Episode always ends after one step
-        done = True
+        max_steps = 10  # <--- Set your desired episode length here
+        done = self.episode_t >= max_steps
         self.done = done
         
         return self.state, float(reward), done, None
